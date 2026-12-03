@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16306b">
+<title>جدول عادت‌سازی</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap">
+<style>
+:root{--lapis:#16306b;--lapis2:#21479b;--turq:#0f9d9a;--saffron:#e5a823;--anar:#c2415a;--bg:#f6f1e7;--card:#fffcf5;--ink:#1f2a44;--muted:#6f7488;--line:#e6dcc8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:"Vazirmatn",Tahoma,sans-serif;color:var(--ink);padding:22px}
+.wrap{max-width:1180px;margin:auto}
+header{position:relative;overflow:hidden;text-align:center;color:#fff;background:var(--lapis);border-radius:200px 200px 24px 24px/90px 90px 24px 24px;padding:42px 20px 34px;border:5px double #e9c66b}
+header::before{content:"";position:absolute;inset:0;opacity:.13;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' fill='none' stroke='%23ffffff'%3E%3Cpath d='M14 14h28v28H14zM28 8l20 20-20 20L8 28zM0 28h8M48 28h8M28 0v8M28 48v8'/%3E%3C/svg%3E")}
+header>*{position:relative}
+.badge{display:inline-grid;place-items:center;width:62px;height:62px;border-radius:50%;background:var(--saffron);color:var(--lapis);font-size:28px;font-weight:800;box-shadow:0 0 0 6px #ffffff22}
+h1{font-size:clamp(28px,5vw,46px);margin:12px 0 4px;font-weight:800}
+.sub{color:#cfdcff;font-size:14px;line-height:1.9}
+.field,.progress,.summary,.bite-definitions,.cycle-stat,.table-wrap{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 4px 16px #5a46190d}
+.field{padding:13px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:7px;font-weight:600}
+input,select{font:inherit;color:var(--ink);border:1.5px solid var(--line);border-radius:11px;background:#fff;padding:10px;width:100%;min-width:0}
+input:focus,select:focus{outline:3px solid #0f9d9a44;border-color:var(--turq)}
+.program-bar,.cycle-bar{display:flex;align-items:stretch;gap:12px;margin-top:16px}
+.program-select,.cycle-select{flex:1;min-width:0}
+.program-bar .action,.cycle-bar .action{white-space:nowrap;min-width:180px}
+.program-list{display:flex;flex-wrap:wrap;gap:9px}
+.program-choice{border:1.5px solid var(--line);border-radius:40px;background:#fff;padding:8px 18px;color:var(--ink);font:inherit;cursor:pointer;display:flex;align-items:center;gap:10px}
+.program-choice.active{background:var(--lapis);border-color:var(--lapis);color:#fff}
+.choice-name{font-weight:700;overflow-wrap:anywhere}
+.choice-check{font-size:11px;color:#ffd978}
+.program-choice:not(.active) .choice-check{display:none}
+.cycle-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.cycle-stat{padding:14px;text-align:center;border-bottom:4px solid var(--turq)}
+.cycle-stat:nth-child(2){border-bottom-color:var(--saffron)}
+.cycle-stat:nth-child(3){border-bottom-color:var(--anar)}
+.cycle-stat span{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.cycle-stat b{font-size:25px;color:var(--lapis)}
+.progress{padding:16px;margin-bottom:16px}
+.progress strong:last-child{font-size:22px;color:var(--turq)}
+.bar{height:14px;background:#ece4d3;border-radius:20px;overflow:hidden;margin-top:9px}
+.fill{height:100%;width:0;background:linear-gradient(270deg,var(--lapis2),var(--turq));border-radius:20px;transition:width .25s}
+#count{font-size:12px;color:var(--muted);margin-top:8px}
+.top{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.bite-definitions{padding:16px;margin-bottom:16px}
+.bite-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.bite-fields .field{box-shadow:none;border-top:4px solid var(--turq);background:#eef8f6}
+.bite-fields .field:nth-child(2){border-top-color:var(--saffron);background:#fdf5e1}
+.bite-fields .field:nth-child(3){border-top-color:var(--anar);background:#fbecee}
+.bite-definitions small{display:block;color:var(--muted);margin-top:10px}
+.legend{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;font-size:12px;margin:0 0 10px}
+.legend span{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:6px 14px}
+.table-wrap{overflow-x:auto}
+table{border-collapse:separate;border-spacing:4px;min-width:900px;width:100%;padding:8px}
+th{font-size:12px;color:#fff;background:var(--lapis);padding:8px 4px;border-radius:8px}
+th:first-child,td:first-child{position:sticky;right:0;z-index:2}
+th:first-child{z-index:3;min-width:170px}
+td{padding:0;text-align:center}
+td:first-child{background:var(--card);box-shadow:-5px 0 8px -5px #0002}
+.habit{width:100%;min-width:145px;padding:9px}
+.day{width:32px;height:42px;border:1.5px solid var(--line);border-radius:16px 16px 7px 7px;background:#fff;cursor:pointer;color:#a9a493;padding:0;position:relative;transition:transform .12s}
+tbody tr:nth-child(even) .day:not(.done){background:#faf6ec}
+.day:hover{transform:translateY(-2px);border-color:var(--turq)}
+.day .num{position:absolute;top:5px;left:0;right:0;font-size:9px;line-height:10px;pointer-events:none}
+.day .mark-symbol{display:block;padding-top:15px;font-size:13px;line-height:17px}
+.day.done .num{color:var(--ink)}
+.day.small.done{background:#c4ebe5;border:2px solid var(--turq)}
+.day.special.done{background:#ffe6a6;border:2px solid var(--saffron)}
+.day.urgent.done{background:#f7c9d1;border:2px solid var(--anar)}
+.day:focus-visible,button:focus-visible{outline:3px solid var(--saffron);outline-offset:1px}
+.summary{margin-top:16px;padding:16px}
+.summary-items{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.summary-item{padding:13px;border-radius:13px;font-size:13px;flex:1;min-width:155px}
+.summary-item b{font-size:20px;margin-right:5px}
+.small-count{background:#dcf2ee;color:#08625f}
+.special-count{background:#fff0c9;color:#7a5503}
+.urgent-count{background:#fadde2;color:#93263d}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0}
+button.action{border:0;border-radius:14px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;background:var(--lapis);color:#fff}
+button.action:hover{filter:brightness(1.12)}
+button.secondary{background:var(--card);color:var(--lapis);border:1.5px solid var(--lapis)}
+button.danger{background:#fbecee;color:#93263d;border:1.5px solid #eab8c1}
+footer{text-align:center;color:var(--muted);font-size:13px;margin:22px 0 6px}
+/* رنگ هر ده روز */
+#tracker th:nth-child(n+2):nth-child(-n+11){background:#2456a6}
+#tracker td:nth-child(n+2):nth-child(-n+11) .day:not(.done){background:#dbe8fb;border-color:#9dbbe8;color:#4d5368}
+#tracker th:nth-child(n+12):nth-child(-n+21){background:#6d43a0}
+#tracker td:nth-child(n+12):nth-child(-n+21) .day:not(.done){background:#ebe0f8;border-color:#bea3e0;color:#4d5368}
+#tracker th:nth-child(n+22):nth-child(-n+31){background:#3f7a35}
+#tracker td:nth-child(n+22):nth-child(-n+31) .day:not(.done){background:#e0f0d6;border-color:#a3cb92;color:#4d5368}
+#tracker th:nth-child(n+32):nth-child(-n+41){background:#a8522a}
+#tracker td:nth-child(n+32):nth-child(-n+41) .day:not(.done){background:#fbe3d5;border-color:#e5ac8c;color:#4d5368}
+.bloom{position:fixed;inset:0;z-index:100;border:0;width:100%;height:100%;padding:0;cursor:pointer;overflow:hidden;font:inherit;background:var(--bloombg);animation:fade .5s both}
+.bloom svg{position:absolute;left:50%;top:50%;width:108vmax;height:108vmax;transform:translate(-50%,-50%);animation:grow 1.8s cubic-bezier(.2,.8,.2,1) both}
+.bloom p{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;background:#fffcf5ee;color:var(--ink);border-radius:24px;padding:18px 24px;width:min(82vw,360px);font-size:20px;font-weight:800;line-height:2;animation:fade .6s 1.1s both}
+.bloom p small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.backup-note{text-align:center;font-size:12px;color:var(--muted);margin:-8px 0 0}
+@keyframes grow{from{transform:translate(-50%,-50%) scale(0) rotate(-120deg)}to{transform:translate(-50%,-50%) scale(1) rotate(0)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.bloom,.bloom svg,.bloom p{animation:none}}
+@media print{.bloom,.backup-note{display:none}}
+@media(max-width:700px){
+body{padding:9px}
+header{border-radius:90px 90px 18px 18px/50px 50px 18px 18px}
+.top,.bite-fields{grid-template-columns:1fr}
+.program-bar,.cycle-bar{flex-direction:column}
+.cycle-stats{gap:7px}.cycle-stat{padding:10px 4px}.cycle-stat b{font-size:19px}
+th:first-child{min-width:115px}.habit{min-width:105px;font-size:13px}
+}
+@media print{body{background:#fff;padding:0}.actions{display:none}.table-wrap{overflow:visible}table{min-width:0;border-spacing:1px}.day{width:17px}th:first-child,.habit{min-width:80px}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="badge">۴۰</div>
+<h1>جدول عادت‌سازی</h1>
+<div class="sub">هر روز، یک قدم کوچک به سوی نسخه بهتر خودت</div>
+</header>
+<div class="program-bar">
+<div class="field program-select">
+<label>برنامه‌های عادت‌سازی من</label>
+<div id="programList" class="program-list"></div>
+</div>
+<button class="action" id="newProgram">＋ عادت‌سازی جدید</button>
+</div>
+<div class="cycle-bar">
+<div class="field cycle-select"><label for="cycleSelect">چله‌های این برنامه</label><select id="cycleSelect"></select></div>
+<button class="action" id="newCycle">＋ شروع چله جدید</button>
+</div>
+<div class="cycle-stats">
+<div class="cycle-stat"><span>تعداد کل چله‌ها</span><b id="totalCycles">۰</b></div>
+<div class="cycle-stat"><span>چله‌های تکمیل‌شده</span><b id="completedCycles">۰</b></div>
+<div class="cycle-stat"><span>روزهای ثبت‌شده در این چله</span><b id="elapsedDays">۰ از ۴۰</b></div>
+</div>
+<div class="progress">
+<div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><strong>پیشرفت کلی</strong><strong id="percent">۰٪</strong></div>
+<div class="bar"><div class="fill" id="fill"></div></div>
+<div id="count" style="font-size:12px;color:#789487;margin-top:8px">۰ خانه از ۴۰۰ خانه تکمیل شده است.</div>
+</div>
+<div class="top">
+<div class="field"><label for="start">تاریخ شروع</label><input id="start" type="text" placeholder="مثلاً ۱۴۰۵/۰۹/۰۹"></div>
+<div class="field"><label for="habitName">نام عادت</label><input id="habitName" type="text" placeholder="نام عادت را وارد کنید"></div>
+<div class="field"><label for="finish">لقمه نهایی</label><input id="finish" type="text" placeholder="لقمه نهایی را بنویسید"></div>
+</div>
+<div class="bite-definitions">
+<strong>تعریف لقمه‌ها برای این چله</strong>
+<div class="bite-fields">
+<div class="field"><label for="biteSmall">☑️ لقمه کوچک</label><input id="biteSmall" type="text" placeholder="اینجا لقمه کوچک را بنویسید"></div>
+<div class="field"><label for="biteSpecial">🚫 لقمه ویژه</label><input id="biteSpecial" type="text" placeholder="اینجا لقمه ویژه را بنویسید"></div>
+<div class="field"><label for="biteUrgent">❌ لقمه اضطراری</label><input id="biteUrgent" type="text" placeholder="اینجا لقمه اضطراری را بنویسید"></div>
+</div>
+<small>تعریف این سه لقمه برای هر چله جداگانه ذخیره می‌شود.</small>
+</div>
+<div class="legend">
+<span>☑️ لقمه کوچک</span>
+<span>🚫 لقمه ویژه</span>
+<span>❌ لقمه اضطراری</span>
+</div>
+<div class="table-wrap">
+<table id="tracker"><thead><tr><th>نام عادت</th></tr></thead><tbody></tbody></table>
+</div>
+<div class="summary">
+<strong>گزارش لقمه‌ها</strong>
+<div class="summary-items">
+<div class="summary-item small-count">☑️ لقمه کوچک: <b id="smallCount">۰</b></div>
+<div class="summary-item special-count">🚫 لقمه ویژه: <b id="specialCount">۰</b></div>
+<div class="summary-item urgent-count">❌ لقمه اضطراری: <b id="urgentCount">۰</b></div>
+</div>
+</div>
+<div class="actions">
+<button class="action" id="add">＋ افزودن عادت</button>
+<button class="action secondary" id="save">ذخیره تغییرات</button>
+<button class="action secondary" onclick="window.print()">چاپ جدول</button>
+<button class="action danger" id="clear">پاک‌کردن تیک‌ها</button>
+<button class="action secondary" id="backup">⬇️ گرفتن پشتیبان</button>
+<button class="action secondary" id="restore">⬆️ بازیابی پشتیبان</button>
+<input type="file" id="restoreFile" accept=".json,application/json" hidden>
+</div>
+<p class="backup-note">فایل پشتیبان را جای امنی نگه دارید.</p>
+
+<footer>با مهربانی و استمرار پیش برو؛ لازم نیست هر روز کامل باشی 🌱</footer>
+</div>
+<script>
+const DAYS=40, ROWS=10, KEY='habit-tracker-40-fa-v1', CYCLES_KEY='habit-tracker-cycles-v1', PROGRAMS_KEY='habit-tracker-programs-v1';
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const blankData=()=>({start:'',title:'',habitName:'',biteSmall:'',biteSpecial:'',biteUrgent:'',habits:Array(ROWS).fill(''),checks:Array.from({length:ROWS},()=>Array.from({length:DAYS},()=>({small:false,special:false,urgent:false})))});
+const normalize=d=>{
+ const base=blankData(), out={...base,...(d||{})};
+ out.habits=Array.isArray(out.habits)&&out.habits.length===ROWS?out.habits:base.habits;
+ out.checks=Array.isArray(out.checks)&&out.checks.length===ROWS?out.checks:base.checks;
+ out.checks=out.checks.map(row=>Array.from({length:DAYS},(_,i)=>{
+  const day=row?.[i];
+  if(typeof day==='boolean')return {small:day,special:false,urgent:false};
+  return {small:!!day?.small,special:!!day?.special,urgent:!!day?.urgent};
+ }));
+ return out;
+};
+let programs=[], activeProgramId='', cycles=[], activeId='';
+let data=blankData();
+const table=document.getElementById('tracker');
+function saveCycle(){
+ if(!activeId)return;
+ data.start=document.getElementById('start').value;
+ data.title=document.getElementById('finish').value;
+ data.habitName=document.getElementById('habitName').value;
+ data.biteSmall=document.getElementById('biteSmall').value;
+ data.biteSpecial=document.getElementById('biteSpecial').value;
+ data.biteUrgent=document.getElementById('biteUrgent').value;
+ const c=cycles.find(x=>x.id===activeId);
+ if(c)c.data=JSON.parse(JSON.stringify(data));
+ const program=programs.find(x=>x.id===activeProgramId);
+ if(program){program.cycles=cycles;program.activeCycleId=activeId;}
+ try{
+  localStorage.setItem(PROGRAMS_KEY,JSON.stringify({programs,activeProgramId}));
+  localStorage.setItem(CYCLES_KEY,JSON.stringify({cycles,activeId}));
+  localStorage.setItem(KEY,JSON.stringify(data));
+ }catch(e){}
+}
+function refreshProgramSelect(){
+ const list=document.getElementById('programList');list.innerHTML='';
+ programs.forEach(p=>{
+  const b=document.createElement('button');
+  b.type='button';b.className='program-choice'+(p.id===activeProgramId?' active':'');
+  const name=document.createElement('span');name.className='choice-name';name.textContent=p.name;
+  const check=document.createElement('span');check.className='choice-check';check.textContent='✓ انتخاب شده';
+  b.append(name,check);b.setAttribute('aria-pressed',String(p.id===activeProgramId));
+  b.onclick=()=>switchProgram(p.id);
+  list.append(b);
+ });
+}
+function refreshCycleSelect(){
+ const sel=document.getElementById('cycleSelect');sel.innerHTML='';
+ cycles.forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.name.replace(/[✓☑️]/g,'').trim();sel.append(o)});
+ sel.value=activeId;
+}
+function loadProgram(id){
+ const chosen=programs.find(p=>p.id===id);if(!chosen)return;
+ activeProgramId=id;
+ cycles=Array.isArray(chosen.cycles)?chosen.cycles:[];
+ if(!cycles.length){const cid='cycle-'+Date.now();cycles=[{id:cid,name:'چله ۱',data:blankData()}];chosen.cycles=cycles;}
+ activeId=chosen.activeCycleId&&cycles.some(c=>c.id===chosen.activeCycleId)?chosen.activeCycleId:cycles[0].id;
+ data=normalize(cycles.find(c=>c.id===activeId).data);
+ refreshProgramSelect();refreshCycleSelect();render();saveCycle();
+}
+function switchCycle(id){
+ saveCycle();
+ const chosen=cycles.find(c=>c.id===id);if(!chosen)return;
+ activeId=id;data=normalize(chosen.data);chosen.data=JSON.parse(JSON.stringify(data));
+ refreshCycleSelect();render();saveCycle();
+}
+function switchProgram(id){saveCycle();loadProgram(id);}
+function render(){
+ document.getElementById('start').value=data.start||'';
+ document.getElementById('finish').value=data.title||'';
+ document.getElementById('habitName').value=data.habitName||'';
+ document.getElementById('biteSmall').value=data.biteSmall||'';
+ document.getElementById('biteSpecial').value=data.biteSpecial||'';
+ document.getElementById('biteUrgent').value=data.biteUrgent||'';
+ const head=table.querySelector('thead tr');head.innerHTML='<th>لقمه کوچک</th>'+Array.from({length:DAYS},(_,i)=>`<th>${fa(i+1)}</th>`).join('');
+ const body=table.querySelector('tbody');body.innerHTML='';
+ data.habits.forEach((name,r)=>{
+  const tr=document.createElement('tr'),td=document.createElement('td'),input=document.createElement('input');
+  input.className='habit';input.placeholder='لقمه کوچک '+fa(r+1);input.value=name;
+  input.addEventListener('input',()=>{data.habits[r]=input.value;saveCycle()});
+  td.append(input);tr.append(td);
+  data.checks[r].forEach((marks,c)=>{
+   const cell=document.createElement('td'),b=document.createElement('button');
+   const state=marks.small?'small':marks.special?'special':marks.urgent?'urgent':'none';
+   const display={none:{symbol:'○',label:'ثبت نشده',cls:''},small:{symbol:'☑️',label:'لقمه کوچک',cls:'small'},special:{symbol:'🚫',label:'لقمه ویژه',cls:'special'},urgent:{symbol:'❌',label:'لقمه اضطراری',cls:'urgent'}};
+   const current=display[state];b.className='day '+(current.cls?current.cls+' done':'');
+   b.innerHTML=`<span class="num">${fa(r*DAYS+c+1)}</span><span class="mark-symbol">${current.symbol}</span>`;
+   b.title=`شماره ${fa(r*DAYS+c+1)}؛ ${current.label}؛ برای تغییر وضعیت دوباره بزنید`;
+   b.setAttribute('aria-label',`ردیف ${r+1}، روز ${c+1}: ${current.label}`);
+   b.onclick=()=>{
+    const next={none:'small',small:'special',special:'urgent',urgent:'none'}[state];
+    marks.small=next==='small';marks.special=next==='special';marks.urgent=next==='urgent';
+    const from=c-c%10,ten=from/10;
+    const entering=ten>0&&next!=='none'&&!(data.celebrated||[]).includes(ten)&&!data.checks.some(row=>row.slice(from,from+10).some((m,i)=>(row!==data.checks[r]||from+i!==c)&&(m.small||m.special||m.urgent)));
+    if(entering)data.celebrated=[...(data.celebrated||[]),ten];
+    render();saveCycle();
+    if(entering)showBloom(ten);
+   };
+   cell.append(b);tr.append(cell);
+  });
+  body.append(tr);
+ });
+ updateProgress();
+}
+function updateProgress(){
+ const total=ROWS*DAYS,all=data.checks.flat(),done=all.filter(x=>x.small||x.special||x.urgent).length,p=Math.round(done/total*100);
+ const elapsed=data.checks[0].reduce((sum,_,dayIndex)=>{
+  const dayHasMark=data.checks.some(row=>row[dayIndex].small||row[dayIndex].special||row[dayIndex].urgent);
+  return sum+(dayHasMark?1:0);
+ },0);
+ const completed=cycles.filter(c=>{
+  const d=normalize(c.data);
+  return Array.from({length:DAYS},(_,i)=>d.checks.some(row=>row[i].small||row[i].special||row[i].urgent)).every(Boolean);
+ }).length;
+ document.getElementById('totalCycles').textContent=fa(cycles.length);
+ document.getElementById('completedCycles').textContent=fa(completed);
+ document.getElementById('elapsedDays').textContent=fa(elapsed)+' از '+fa(DAYS);
+ document.getElementById('percent').textContent=fa(p)+'٪';
+ document.getElementById('fill').style.width=p+'%';
+ document.getElementById('count').textContent=`${fa(done)} خانه از ${fa(total)} خانه وضعیت‌گذاری شده است.`;
+ document.getElementById('smallCount').textContent=fa(all.filter(x=>x.small).length);
+ document.getElementById('specialCount').textContent=fa(all.filter(x=>x.special).length);
+ document.getElementById('urgentCount').textContent=fa(all.filter(x=>x.urgent).length);
+}
+function persist(){saveCycle()}
+['start','finish','habitName','biteSmall','biteSpecial','biteUrgent'].forEach(id=>document.getElementById(id).addEventListener('input',persist));
+document.getElementById('cycleSelect').addEventListener('change',e=>switchCycle(e.target.value));
+
+document.getElementById('newProgram').onclick=()=>{
+ saveCycle();
+ const name=prompt('نام عادت جدید را وارد کنید:','نام عادت جدید');
+ if(name===null)return;
+ const clean=name.trim();if(!clean){alert('لطفاً برای برنامه یک نام بنویسید.');return;}
+ const id='program-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);
+ const cycleId='cycle-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);
+ programs.push({id,name:clean,cycles:[{id:cycleId,name:'چله ۱',data:blankData()}],activeCycleId:cycleId});
+ loadProgram(id);
+};
+document.getElementById('newCycle').onclick=()=>{
+ saveCycle();
+ const suggested='چله '+fa(cycles.length+1);
+ const name=prompt('نام این چله را وارد کنید:',suggested);
+ if(name===null)return;
+ const clean=name.trim()||suggested;
+ const id='cycle-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);
+ cycles.push({id,name:clean,data:blankData()});
+ activeId=id;data=blankData();refreshCycleSelect();render();saveCycle();
+};
+document.getElementById('save').onclick=()=>{saveCycle();alert('اطلاعات این چله ذخیره شد 🌿')};
+document.getElementById('add').onclick=()=>{const empty=data.habits.findIndex(x=>!x.trim());if(empty<0){alert('همه ۱۰ ردیف پر شده‌اند.');return}document.querySelectorAll('.habit')[empty].focus()};
+document.getElementById('clear').onclick=()=>{if(confirm('همه تیک‌های این چله پاک شوند؟')){data.checks=data.checks.map(row=>row.map(()=>({small:false,special:false,urgent:false})));data.celebrated=[];render();saveCycle()}};
+function showBloom(ten){
+ const colors={1:['#6d43a0','#a97fd6','#d6bdf0','#ebe0f8'],2:['#3f7a35','#74ae63','#b5d9a6','#e0f0d6'],3:['#a8522a','#e07f50','#f4b595','#fbe3d5']}[ten];
+ const ring=(n,len,w,fill,turn)=>Array.from({length:n},(_,i)=>`<path d="M0 0C${w} ${-len*.3} ${w} ${-len*.85} 0 ${-len}C${-w} ${-len*.85} ${-w} ${-len*.3} 0 0Z" fill="${fill}" stroke="#fff" stroke-width=".6" transform="rotate(${i*360/n+turn})"/>`).join('');
+ const o=document.createElement('button');o.type='button';o.className='bloom';o.style.setProperty('--bloombg',colors[3]);
+ o.innerHTML=`<svg viewBox="-100 -100 200 200" aria-hidden="true">${ring(12,98,24,colors[0],0)}${ring(12,76,20,colors[1],15)}${ring(10,52,17,colors[2],0)}<circle r="17" fill="#e5a823"/></svg><p>🌸 آفرین! وارد ده روز ${['','دوم','سوم','چهارم'][ten]} شدی<small>برای بستن، لمس کنید</small></p>`;
+ const close=()=>{clearTimeout(timer);o.remove()};
+ const timer=setTimeout(close,6000);o.onclick=close;document.body.append(o);o.focus();
+}
+document.getElementById('backup').onclick=()=>{
+ saveCycle();
+ const blob=new Blob([JSON.stringify({app:'habit-tracker-40',programs,activeProgramId},null,1)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download='habit-backup-'+new Date().toLocaleDateString('en-CA')+'.json';
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+};
+const restoreFile=document.getElementById('restoreFile');
+document.getElementById('restore').onclick=()=>restoreFile.click();
+restoreFile.onchange=async()=>{
+ const file=restoreFile.files[0];restoreFile.value='';if(!file)return;
+ let saved;
+ try{
+  saved=JSON.parse(await file.text());
+  const text=v=>typeof v==='string';
+  if(saved.app!=='habit-tracker-40'||!saved.programs.length||!saved.programs.every(p=>text(p.id)&&text(p.name)&&p.cycles.length&&p.cycles.every(c=>text(c.id)&&text(c.name)&&normalize(c.data).habits.every(text))))throw 0;
+ }catch(e){alert('این فایل، پشتیبان معتبر این برنامه نیست.');return;}
+ if(!confirm('اطلاعات فعلی با اطلاعات فایل پشتیبان جایگزین شود؟'))return;
+ try{localStorage.setItem(PROGRAMS_KEY,JSON.stringify({programs:saved.programs,activeProgramId:saved.activeProgramId}));}
+ catch(e){alert('بازیابی انجام نشد؛ مرورگر اجازه ذخیره نداد.');return;}
+ location.reload();
+};
+try{
+ const savedPrograms=localStorage.getItem(PROGRAMS_KEY);
+ if(savedPrograms){
+  const parsed=JSON.parse(savedPrograms);
+  programs=Array.isArray(parsed.programs)?parsed.programs:[];
+  activeProgramId=parsed.activeProgramId||programs[0]?.id||'';
+  programs=programs.map(pr=>{
+   const cs=Array.isArray(pr.cycles)?pr.cycles:[];
+   return {...pr,cycles:cs.map(c=>({...c,name:(c.name==='چله اول'||c.name==='نام چله'?'چله ۱':c.name),data:normalize(c.data)}))};
+  });
+ }else{
+  const oldCycles=localStorage.getItem(CYCLES_KEY);
+  if(oldCycles){
+   const parsed=JSON.parse(oldCycles);
+   cycles=Array.isArray(parsed.cycles)?parsed.cycles:[];
+   cycles=cycles.map(c=>({...c,name:(c.name==='چله اول'||c.name==='نام چله'?'چله ۱':c.name),data:normalize(c.data)}));
+   activeId=parsed.activeId||cycles[0]?.id||'';
+  }else{
+   let old=null;try{old=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+   data=normalize(old);
+   activeId='cycle-first';cycles=[{id:activeId,name:'چله ۱',data}];
+  }
+  if(!cycles.length){activeId='cycle-first';cycles=[{id:activeId,name:'چله ۱',data:blankData()}];}
+  if(!cycles.some(c=>c.id===activeId))activeId=cycles[0].id;
+  const firstProgramId='program-first';
+  programs=[{id:firstProgramId,name:'نام عادت جدید',cycles,activeCycleId:activeId}];
+  activeProgramId=firstProgramId;
+ }
+ if(!programs.length){
+  const cid='cycle-first',pid='program-first';
+  programs=[{id:pid,name:'نام عادت جدید',cycles:[{id:cid,name:'چله ۱',data:blankData()}],activeCycleId:cid}];
+  activeProgramId=pid;
+ }
+ if(!programs.some(p=>p.id===activeProgramId))activeProgramId=programs[0].id;
+ const active=programs.find(p=>p.id===activeProgramId);
+ cycles=active.cycles;activeId=active.activeCycleId||cycles[0]?.id;
+ if(!cycles.some(c=>c.id===activeId))activeId=cycles[0].id;
+ data=normalize(cycles.find(c=>c.id===activeId).data);
+}catch(e){
+ const cid='cycle-first',pid='program-first';
+ programs=[{id:pid,name:'نام عادت جدید',cycles:[{id:cid,name:'چله ۱',data:blankData()}],activeCycleId:cid}];
+ activeProgramId=pid;cycles=programs[0].cycles;activeId=cid;data=blankData();
+}
+refreshProgramSelect();refreshCycleSelect();render();saveCycle();
+</script>
+</body>
+</html>
